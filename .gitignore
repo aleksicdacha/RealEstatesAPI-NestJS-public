@@ -38,10 +38,9 @@ lerna-debug.log*
 
 # dotenv environment variable files
 .env
-.env*
-.env.development.local
+.env.development
 .env.test.local
-REMOVED_ENV.local
+REMOVED_ENV
 .env.local
 
 # temp directory
