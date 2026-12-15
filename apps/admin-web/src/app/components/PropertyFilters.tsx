@@ -405,10 +405,10 @@ export const PropertyFilters: React.FC<PropertyFiltersProps> = ({
     );
 
     if (isAdvanced) {
-      // Advanced filters - samo ažuriramo lokalno, ne šaljemo odmah
+      // Advanced filters - only update locally, do not send immediately
       const updatedLocalFilters = { ...localFilters };
 
-      // Ako je vrednost null, undefined ili prazan array, ukloni key iz objekta
+      // If the value is null, undefined, or an empty array, remove the key from the object
       if (
         value === null ||
         value === undefined ||

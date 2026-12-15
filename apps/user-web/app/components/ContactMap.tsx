@@ -9,7 +9,7 @@ const mapContainerStyle = {
 };
 
 const center = {
-  lat: 43.3226322064035, // Vizantijski bulevar 86, Niš - tačne koordinate
+  lat: 43.3226322064035, // Vizantijski bulevar 86, Niš - exact coordinates
   lng: 21.932040566579317,
 };
 

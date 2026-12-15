@@ -1,19 +1,19 @@
 # 🎨 Font Configuration
 
-Centralizovana konfiguracija fontova za Admin Web aplikaciju.
+Centralized font configuration for the Admin Web application.
 
 ---
 
 ## 🚀 Quick Start
 
-### **Promena Fonta**
+### **Changing the Font**
 
-1. **Otvori**: `fonts.ts`
-2. **Promeni import**: 
+1. **Open**: `fonts.ts`
+2. **Change the import**:
    ```typescript
    import { Poppins } from 'next/font/google';
    ```
-3. **Promeni konfiguraciju**:
+3. **Update the configuration**:
    ```typescript
    export const mainFont = Poppins({
      subsets: ['latin', 'latin-ext'],
@@ -22,29 +22,29 @@ Centralizovana konfiguracija fontova za Admin Web aplikaciju.
      display: 'swap',
    });
    ```
-4. **Restartuj server**: `npm run dev:admin`
+4. **Restart the server**: `npm run dev:admin`
 
 ---
 
-## 📚 Trenutno Korišćen Font
+## 📚 Currently Used Font
 
-**Inter** - Moderan, clean, profesionalan (savršen za admin interfejse)
+**Inter** - Modern, clean, professional (perfect for admin interfaces)
 
 ---
 
-## 💡 Preporuke za Admin Panele
+## 💡 Recommendations for Admin Panels
 
-- **Inter** ✅ (trenutno) - Moderni, odličan za UI
+- **Inter** ✅ (current) - Modern, great for UI
 - **Roboto** - Google Material Design standard
-- **Poppins** - Zaobljeni, savremeni
-- **Montserrat** - Elegantan, poslovni
+- **Poppins** - Rounded, contemporary
+- **Montserrat** - Elegant, business-oriented
 
 ---
 
-## 📖 Puna Dokumentacija
+## 📖 Full Documentation
 
-Vidi: `/documentation/ADMIN_FONT_CONFIGURATION.md`
+See: `/documentation/ADMIN_FONT_CONFIGURATION.md`
 
 ---
 
-**Promena fonta = 3 minuta!** 🚀
+**Changing the font = 3 minutes!** 🚀

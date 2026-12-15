@@ -1,19 +1,19 @@
 /**
  * Font Configuration - Admin Web Application
  *
- * NAPOMENA: Font se učitava direktno preko CSS @import u globals.css
- * Ovaj fajl služi za integraciju sa Next.js layout-om.
+ * NOTE: The font is loaded directly through a CSS @import in globals.css
+ * This file serves as the integration with the Next.js layout.
  *
- * Za promenu fonta:
- * 1. Promenite @import URL u globals.css
- * 2. Promenite font-family vrednosti u globals.css
- * 3. Opciono: Promenite fontName ispod
+ * To change the font:
+ * 1. Change the @import URL in globals.css
+ * 2. Change the font-family values in globals.css
+ * 3. Optional: Change fontName below
  *
- * Trenutni font: Quicksand
+ * Current font: Quicksand
  */
 
 // Font configuration object (CSS-based, not next/font)
-// Font se učitava preko @import u globals.css
+// The font is loaded via @import in globals.css
 export const mainFont = {
   // CSS variable name
   variable: '--font-main',
@@ -24,8 +24,8 @@ export const mainFont = {
 };
 
 /*
- * ALTERNATIVA: Ako želite da koristite next/font/google
- * (zahteva ispravnu Next.js konfiguraciju):
+ * ALTERNATIVE: If you want to use next/font/google
+ * (requires a valid Next.js configuration):
  *
  * import { Quicksand } from 'next/font/google';
  *
@@ -37,7 +37,7 @@ export const mainFont = {
  * });
  */
 
-// Alternativno: Poppins (zaobljeni, savremeni)
+// Alternative: Poppins (rounded, modern)
 /*
 import { Poppins } from 'next/font/google';
 
@@ -49,7 +49,7 @@ export const mainFont = Poppins({
 });
 */
 
-// Alternativno: Roboto (klasičan Google Material Design)
+// Alternative: Roboto (classic Google Material Design)
 /*
 import { Roboto } from 'next/font/google';
 
@@ -61,7 +61,7 @@ export const mainFont = Roboto({
 });
 */
 
-// Alternativno: Montserrat (elegantan, poslovni)
+// Alternative: Montserrat (elegant, business-oriented)
 /*
 import { Montserrat } from 'next/font/google';
 
@@ -73,7 +73,7 @@ export const mainFont = Montserrat({
 });
 */
 
-// Opciono: Sekundarni font za naslove ili specijalne elemente
+// Optional: Secondary font for headings or special elements
 /*
 import { Playfair_Display } from 'next/font/google';
 

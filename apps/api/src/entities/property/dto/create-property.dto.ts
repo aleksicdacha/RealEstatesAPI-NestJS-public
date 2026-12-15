@@ -131,7 +131,7 @@ export class CreatePropertyDto {
   @Max(200, { message: 'Floor cannot exceed 200.' })
   floor?: number;
 
-  // Room structure: garsonjera, jednosoban, dvosoban, trosoban, četvorosoban, četvoroiposoban, petosoban i veći, etc.
+  // Room structure values: garsonjera, jednosoban, dvosoban, trosoban, četvorosoban, četvoroiposoban, petosoban i veći, etc.
   @IsOptional()
   @IsString({ message: 'Room structure must be a string.' })
   @MaxLength(50, { message: 'Room structure must not exceed 50 characters.' })

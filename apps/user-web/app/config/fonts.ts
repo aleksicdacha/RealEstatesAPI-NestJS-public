@@ -1,19 +1,19 @@
 /**
  * Font Configuration
  * 
- * NAPOMENA: Font se učitava direktno preko CSS @import u globals.css
- * Ovaj fajl služi za Next.js layout integraciju.
+ * NOTE: The font is loaded directly through a CSS @import in globals.css
+ * This file serves as the integration with the Next.js layout.
  *
- * Za promenu fonta:
- * 1. Promenite @import URL u globals.css
- * 2. Promenite font-family vrednosti u globals.css
- * 3. Opciono: Promenite fontName ispod
+ * To change the font:
+ * 1. Change the @import URL in globals.css
+ * 2. Change the font-family values in globals.css
+ * 3. Optional: Change fontName below
  *
- * Trenutni font: Quicksand
+ * Current font: Quicksand
  */
 
 // Font configuration object (CSS-based, not next/font)
-// Font se učitava preko @import u globals.css
+// The font is loaded via @import in globals.css
 export const mainFont = {
   // CSS variable name
   variable: '--font-main',
@@ -24,8 +24,8 @@ export const mainFont = {
 };
 
 /*
- * ALTERNATIVA: Ako želite da koristite next/font/google
- * (može imati probleme sa TypeScript):
+ * ALTERNATIVE: If you want to use next/font/google
+ * (may have issues with TypeScript):
  *
  * import { Quicksand } from 'next/font/google';
  *

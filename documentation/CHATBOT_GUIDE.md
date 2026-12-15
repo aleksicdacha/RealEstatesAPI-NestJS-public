@@ -1,105 +1,105 @@
 # Chatbot Feature - Quick Start Guide
 
-## 🎉 Šta je implementirano?
+## 🎉 What Has Been Implemented?
 
-Potpuno funkcionalan AI chatbot sa sledećim mogućnostima:
+A fully functional AI chatbot with the following capabilities:
 
-### ✨ Glavne Funkcionalnosti
+### ✨ Key Features
 
-1. **AI Odgovori (Google Gemini)**
-   - Koristi najnoviji Gemini Pro model
-   - Odgovara SAMO na pitanja o nekretninama
-   - Automatski odbija off-topic pitanja
-   - **MULTILINGUAL**: Automatski prepoznaje i koristi srpski ili engleski jezik
+1. **AI Responses (Google Gemini)**
+   - Uses the latest Gemini Pro model
+   - Answers ONLY questions about real estate
+   - Automatically rejects off-topic questions
+   - **MULTILINGUAL**: Automatically detects and uses Serbian or English
 
-2. **Fallback Sistem**
-   - Predefinisani odgovori za česta pitanja
-   - Radi I BEZ API key-a!
-   - Pokriva osnovne scenarije
-   - Dostupno na oba jezika (sr/en)
+2. **Fallback System**
+   - Predefined responses for common questions
+   - Works EVEN WITHOUT an API key!
+   - Covers basic scenarios
+   - Available in both languages (SR/EN)
 
-3. **Live Agent Kontak**
-   - Dugme "Razgovaraj sa agentom" / "Talk to agent"
-   - Forma za direktan kontakt
-   - Spremno za integraciju sa email/CRM
+3. **Live Agent Contact**
+   - "Talk to agent" / "Razgovaraj sa agentom" button
+   - Direct contact form
+   - Ready for email/CRM integration
 
-4. **Chat Perzistencija**
-   - Čuva se u localStorage
-   - Dugme za brisanje istorije
-   - Prikazuje vreme svake poruke
+4. **Chat Persistence**
+   - Stored in localStorage
+   - Button to clear history
+   - Displays the time of each message
 
 5. **UI/UX**
-   - Moderan dizajn sa animacijama
-   - Responsive (radi na mobile/desktop)
-   - Orange branding koji prati sajt
-   - Typing indicator dok čeka odgovor
-   - **Potpune translacije** - sve prilagođeno odabranom jeziku
+   - Modern design with animations
+   - Responsive (works on mobile/desktop)
+   - Orange branding matching the site
+   - Typing indicator while awaiting a response
+   - **Full translations** - everything adapted to the selected language
 
-6. **Automatska Detekcija Jezika**
-   - Bot automatski koristi jezik koji je korisnik odabrao na sajtu
-   - Svi odgovori prilagođeni trenutnom jeziku
-   - System prompt prilagođen jeziku
-   - Fallback odgovori na pravom jeziku
+6. **Automatic Language Detection**
+   - The bot automatically uses the language the user selected on the site
+   - All responses adapted to the current language
+   - System prompt adapted to the language
+   - Fallback responses in the correct language
 
 ---
 
-## 🚀 Kako Pokrenuti?
+## 🚀 How to Run
 
-### Opcija 1: Sa Google Gemini AI (Preporučeno)
+### Option 1: With Google Gemini AI (Recommended)
 
 ```bash
-# 1. Dobij besplatan API key
+# 1. Get a free API key
 # https://makersuite.google.com/app/apikey
 
-# 2. Dodaj u apps/api/.env
+# 2. Add it to apps/api/.env
 echo "GEMINI_API_KEY=your_key_here" >> apps/api/.env
 
-# 3. Pokreni backend
+# 3. Start the backend
 cd apps/api
 npm run start:dev
 
-# 4. Pokreni frontend
+# 4. Start the frontend
 cd apps/user-web
 npm run dev
 
-# 5. Otvori http://localhost:3002
-# Videćeš orange button u donjem desnom uglu! 🎉
+# 5. Open http://localhost:3002
+# You will see an orange button in the bottom-right corner! 🎉
 ```
 
-### Opcija 2: Bez AI (Samo Fallback Odgovori)
+### Option 2: Without AI (Fallback Responses Only)
 
-Ako ne želiš da koristiš Gemini API, **chatbot će automatski raditi** sa predefinisanim odgovorima. Ništa ne treba da dodaješ - samo pokreni aplikaciju!
+If you do not want to use the Gemini API, **the chatbot will work automatically** with predefined responses. Nothing needs to be added - just start the application!
 
 ```bash
-# Pokreni kao i obično
+# Start as usual
 npm run dev
 ```
 
 ---
 
-## 📋 Testiranje
+## 📋 Testing
 
-### Test Pitanja (sa AI)
+### Test Questions (with AI)
 
-Probaj ova pitanja u chatbot-u:
+Try these questions in the chatbot:
 
-**Srpski:**
+**Serbian:**
 1. ✅ "Kako mogu da prodam stan?"
 2. ✅ "Pomažete li sa stambenim kreditom?"
 3. ✅ "Kolika je vaša provizija?"
 4. ✅ "Želim da kupim stan u Beogradu"
-5. ❌ "Koji je najjači Pokemon?" → Odbija odgovor
+5. ❌ "Koji je najjači Pokemon?" → Answer is rejected
 
 **English:**
 1. ✅ "How can I sell my apartment?"
 2. ✅ "Do you help with housing loans?"
 3. ✅ "What is your commission?"
 4. ✅ "I want to buy an apartment in Belgrade"
-5. ❌ "What is the strongest Pokemon?" → Rejects answer
+5. ❌ "What is the strongest Pokemon?" → Answer is rejected
 
-### Test Pitanja (bez AI - fallback mode)
+### Test Questions (without AI - fallback mode)
 
-**Srpski:**
+**Serbian:**
 1. "prodajem stan"
 2. "kupujem kuću"
 3. "kredit"
@@ -117,61 +117,61 @@ Probaj ova pitanja u chatbot-u:
 
 ## 🎨 Customization
 
-### Promeni Boju Chatbot-a
+### Change the Chatbot Color
 
-U `apps/user-web/app/components/Chatbot.tsx`:
+In `apps/user-web/app/components/Chatbot.tsx`:
 
 ```tsx
-// Zameni sve `orange` sa tvojom bojom
+// Replace all `orange` with your color
 orange-500 → blue-500
 orange-600 → blue-600
 from-orange-500 → from-blue-500
 ```
 
-### Dodaj Više Predefinisanih Odgovora
+### Add More Predefined Responses
 
-U `apps/api/src/entities/chatbot/chatbot.service.ts`, dodaj u `getFallbackResponse()`:
+In `apps/api/src/entities/chatbot/chatbot.service.ts`, add to `getFallbackResponse()`:
 
 ```typescript
-if (lowerMessage.includes('novogradnja')) {
+if (lowerMessage.includes('new construction')) {
   return {
-    reply: 'Imamo odličan izbor novogradnji! Pogledajte našu ponudu...',
+    reply: 'We have an excellent selection of new developments! Check out our offer...',
     timestamp: new Date().toISOString(),
   };
 }
 ```
 
-### Promeni System Prompt (AI ponašanje)
+### Change the System Prompt (AI Behavior)
 
-U `chatbot.service.ts`, edituj `systemPrompt` string:
+In `chatbot.service.ts`, edit the `systemPrompt` string:
 
 ```typescript
-const systemPrompt = `Ti si asistent za XYZ agenciju...
-// Ovde definiši kako AI treba da se ponaša
+const systemPrompt = `You are an assistant for XYZ agency...
+// Define how the AI should behave here
 `;
 ```
 
 ---
 
-## 🔌 Integracije
+## 🔌 Integrations
 
-### Email Notifikacije (kada korisnik traži agenta)
+### Email Notifications (when a user requests an agent)
 
-U `chatbot.service.ts` → `connectToAgent()`:
+In `chatbot.service.ts` → `connectToAgent()`:
 
 ```typescript
-// Umesto console.log, dodaj:
+// Instead of console.log, add:
 await this.emailService.send({
   to: 'agent@olymp.rs',
-  subject: 'Novi zahtev sa chata',
-  body: `${data.name} (${data.email}) želi razgovor`
+  subject: 'New request from chat',
+  body: `${data.name} (${data.email}) wants to talk`
 });
 ```
 
-### CRM Integracija
+### CRM Integration
 
 ```typescript
-// Dodaj u connectToAgent():
+// Add to connectToAgent():
 await this.crmService.createLead({
   name: data.name,
   email: data.email,
@@ -182,121 +182,121 @@ await this.crmService.createLead({
 
 ---
 
-## 📊 Statistika i Analitika
+## 📊 Statistics and Analytics
 
-Možeš dodati tracking:
+You can add tracking:
 
 ```typescript
-// U chatbot.service.ts
+// In chatbot.service.ts
 async processMessage() {
-  // Log pitanje za analitiku
+  // Log the question for analytics
   await this.analytics.trackChatMessage({
     question: userMessage,
     timestamp: new Date(),
     answered: true
   });
   
-  // Vraća odgovor...
+  // Returns the response...
 }
 ```
 
 ---
 
-## ⚙️ Konfiguracija
+## ⚙️ Configuration
 
 ### Environment Variables
 
 ```bash
 # apps/api/.env
 
-# Required za AI mode
+# Required for AI mode
 GEMINI_API_KEY=your_key
 
 # Optional
-GEMINI_MODEL=gemini-pro  # ili gemini-pro-vision
-CHATBOT_MAX_HISTORY=20   # max poruka u historiji
+GEMINI_MODEL=gemini-pro  # or gemini-pro-vision
+CHATBOT_MAX_HISTORY=20   # max messages in history
 ```
 
-### Gemini API Limitacije (Free Tier)
+### Gemini API Limits (Free Tier)
 
-- **60 requests/minute** - Više nego dovoljno!
-- **1500 requests/day** - Za mali/srednji sajt savršeno
-- **1 million tokens/minute** - Ogromno
+- **60 requests/minute** - More than enough!
+- **1500 requests/day** - Perfect for a small/medium site
+- **1 million tokens/minute** - Huge
 
-Za većinu sajtova, **free tier je sasvim dovoljan**!
+For most websites, **the free tier is more than enough**!
 
 ---
 
 ## 🐛 Troubleshooting
 
-### Chatbot se ne prikazuje
+### Chatbot is not displayed
 
-**Problem:** Ne vidim button  
-**Rešenje:**
+**Problem:** I don't see the button  
+**Solution:**
 ```bash
-# Proveri da li je <Chatbot /> dodat u layout.tsx
+# Check whether <Chatbot /> is added in layout.tsx
 grep -r "Chatbot" apps/user-web/app/[locale]/layout.tsx
 ```
 
-### API Greška
+### API Error
 
 **Problem:** "Gemini API Error"  
-**Rešenje:**
-1. Proveri API key u .env
-2. Restart backend: `npm run start:dev`
-3. Proveri konzolu za detalje
+**Solution:**
+1. Check the API key in .env
+2. Restart the backend: `npm run start:dev`
+3. Check the console for details
 
 ### CORS Error
 
 **Problem:** "CORS policy"  
-**Rešenje:** Backend već ima CORS enabled. Proveri da backend radi na port 3000.
+**Solution:** The backend already has CORS enabled. Check that the backend is running on port 3000.
 
-### Fallback Mode Uvek Aktivan
+### Fallback Mode Always Active
 
-**Problem:** Chatbot koristi samo predefinisane odgovore  
-**Rešenje:** Verovatno API key nije setovan ili nije validan.
+**Problem:** The chatbot uses only predefined responses  
+**Solution:** The API key is probably not set or is invalid.
 
 ---
 
-## 💡 Alternativni LLM Servisi (ako ne želiš Gemini)
+## 💡 Alternative LLM Services (if you don't want Gemini)
 
 ### 1. OpenAI GPT-3.5 Turbo
-- **Cena:** $5 free credits
-- **Prednost:** Najbolji kvalitet
-- **Mana:** Treba kreditna kartica
+- **Price:** $5 free credits
+- **Pros:** Best quality
+- **Cons:** Requires a credit card
 
 ### 2. Hugging Face (Open Source)
-- **Cena:** Besplatno
-- **Prednost:** Potpuno open source
-- **Mana:** Sporiji odgovori
+- **Price:** Free
+- **Pros:** Fully open source
+- **Cons:** Slower responses
 
-### 3. Ollama (Lokalno)
-- **Cena:** Besplatno
-- **Prednost:** Potpuna kontrola, privatnost
-- **Mana:** Zahteva snažan server
+### 3. Ollama (Local)
+- **Price:** Free
+- **Pros:** Full control, privacy
+- **Cons:** Requires a powerful server
 
 ### 4. Together.ai
-- **Cena:** $25 free credits
-- **Prednost:** Brz, dobar kvalitet
-- **Mana:** Ograničeno besplatno
+- **Price:** $25 free credits
+- **Pros:** Fast, good quality
+- **Cons:** Limited free tier
 
-**Moja preporuka:** Ostani na **Gemini** - najbolji odnos cene i kvaliteta! 🏆
+**My recommendation:** Stay with **Gemini** - the best price-to-quality ratio! 🏆
 
 ---
 
 ## 📈 Metrics & Analytics
 
-Možeš pratiti:
+You can track:
 
-- **Broj razgovora dnevno**
-- **Najčešća pitanja**
-- **Stopa konverzije (chatbot → agent kontakt)**
+- **Number of conversations per day**
+- **Most frequent questions**
+- **Conversion rate (chatbot → agent contact)**
 - **Average response time**
 
-Implementacija:
+Implementation:
 
 ```typescript
-// Dodaj middleware u chatbot.controller.ts
+// Add middleware in chatbot.controller.ts
 @Post('message')
 @UseInterceptors(AnalyticsInterceptor)
 async sendMessage() { ... }
@@ -304,31 +304,31 @@ async sendMessage() { ... }
 
 ---
 
-## ✅ Checklist Pre Production
+## ✅ Pre-Production Checklist
 
-- [ ] Dodao Gemini API key
-- [ ] Testirao sve tipove pitanja
-- [ ] Proverio fallback mode
-- [ ] Podesio system prompt
-- [ ] Dodao email notifikacije za agent requests
-- [ ] Testirao na mobile uređajima
-- [ ] Dodao analytics tracking
-- [ ] Podesio rate limiting (već je enabled)
-
----
-
-## 🎯 Sledeći Koraci (Opciono)
-
-1. **Voice Input** - Dodaj govorno prepoznavanje
-2. **Multilingual** - Automatska detekcija jezika
-3. **Rich Responses** - Slika, video, property cards direktno u chat
-4. **Chatbot Analytics Dashboard** - Vidi statistiku razgovora
-5. **A/B Testing** - Testiraj različite system prompts
+- [ ] Added Gemini API key
+- [ ] Tested all types of questions
+- [ ] Verified fallback mode
+- [ ] Configured system prompt
+- [ ] Added email notifications for agent requests
+- [ ] Tested on mobile devices
+- [ ] Added analytics tracking
+- [ ] Configured rate limiting (already enabled)
 
 ---
 
-**Trošak:** 0 RSD 🎉  
-**Setup vreme:** 5 minuta ⏱️  
-**Rezultat:** Profesionalan AI chatbot! 🚀
+## 🎯 Next Steps (Optional)
 
-Prijatno korišćenje!
+1. **Voice Input** - Add speech recognition
+2. **Multilingual** - Automatic language detection
+3. **Rich Responses** - Images, video, property cards directly in chat
+4. **Chatbot Analytics Dashboard** - View conversation statistics
+5. **A/B Testing** - Test different system prompts
+
+---
+
+**Cost:** 0 RSD 🎉  
+**Setup time:** 5 minutes ⏱️  
+**Result:** A professional AI chatbot! 🚀
+
+Enjoy!

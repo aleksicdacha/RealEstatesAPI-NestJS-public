@@ -1,68 +1,68 @@
 # Newsletter HTML Guide
 
-## 📧 Slanje Newsletter-a sa HTML Sadržajem
+## 📧 Sending Newsletters with HTML Content
 
-Newsletter sistem sada podržava **HTML content** koji se bezbedno parsira i renderuje u emailovima.
+The newsletter system now supports **HTML content** that is safely parsed and rendered in emails.
 
 ---
 
-## ✅ Dozvoljeni HTML Tagovi
+## ✅ Allowed HTML Tags
 
-### Naslovi
+### Headings
 ```html
-<h1>Glavni Naslov</h1>
-<h2>Podnaslov</h2>
-<h3>Manji Naslov</h3>
+<h1>Main Heading</h1>
+<h2>Subheading</h2>
+<h3>Smaller Heading</h3>
 ```
 
-### Tekst Formatiranje
+### Text Formatting
 ```html
-<p>Obični paragraf teksta.</p>
-<strong>Boldovan tekst</strong>
-<b>Boldovan tekst (alternativa)</b>
-<em>Italic tekst</em>
-<i>Italic tekst (alternativa)</i>
-<u>Podvučen tekst</u>
-<s>Precrtan tekst</s>
+<p>A regular paragraph of text.</p>
+<strong>Bold text</strong>
+<b>Bold text (alternative)</b>
+<em>Italic text</em>
+<i>Italic text (alternative)</i>
+<u>Underlined text</u>
+<s>Strikethrough text</s>
 ```
 
-### Liste
+### Lists
 ```html
 <ul>
-  <li>Stavka 1</li>
-  <li>Stavka 2</li>
+  <li>Item 1</li>
+  <li>Item 2</li>
 </ul>
 
 <ol>
-  <li>Prva stavka</li>
-  <li>Druga stavka</li>
+  <li>First item</li>
+  <li>Second item</li>
 </ol>
 ```
 
-### Linkovi
+### Links
 ```html
-<a href="https://example.com">Klikni ovde</a>
-<a href="mailto:info@example.com">Pošalji email</a>
+<a href="https://example.com">Click here</a>
+<a href="mailto:info@example.com">Send email</a>
 ```
 
-### Slike
+### Images
 ```html
-<img src="https://example.com/slika.jpg" alt="Opis slike" width="300">
+<img src="https://example.com/image.jpg" alt="Image description" width="300">
 ```
 
-### Tabele
+### Tables
 ```html
 <table>
   <thead>
     <tr>
-      <th>Kolona 1</th>
-      <th>Kolona 2</th>
+      <th>Column 1</th>
+      <th>Column 2</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>Podatak 1</td>
-      <td>Podatak 2</td>
+      <td>Data 1</td>
+      <td>Data 2</td>
     </tr>
   </tbody>
 </table>
@@ -76,224 +76,224 @@ Newsletter sistem sada podržava **HTML content** koji se bezbedno parsira i ren
 <hr> <!-- Horizontal line -->
 ```
 
-### Citati i Kod
+### Quotes and Code
 ```html
-<blockquote>Citat ili važna poruka</blockquote>
-<pre>Preformatirani tekst</pre>
-<code>Kod primer</code>
+<blockquote>Quote or important message</blockquote>
+<pre>Preformatted text</pre>
+<code>Code example</code>
 ```
 
 ---
 
-## 🎨 Dozvoljeni CSS Stilovi
+## 🎨 Allowed CSS Styles
 
-Možeš koristiti `style` atribut sa sledećim svojstvima:
+You can use the `style` attribute with the following properties:
 
-### Boje
+### Colors
 ```html
-<p style="color: #007bff;">Plavi tekst</p>
-<p style="background-color: #f8f9fa;">Svetla pozadina</p>
+<p style="color: #007bff;">Blue text</p>
+<p style="background-color: #f8f9fa;">Light background</p>
 ```
 
 ### Font
 ```html
-<p style="font-size: 18px;">Veći tekst</p>
-<p style="font-weight: bold;">Boldovan tekst</p>
+<p style="font-size: 18px;">Larger text</p>
+<p style="font-weight: bold;">Bold text</p>
 ```
 
-### Poravnanje
+### Alignment
 ```html
-<p style="text-align: center;">Centriran tekst</p>
-<p style="text-align: right;">Desno poravnanje</p>
+<p style="text-align: center;">Centered text</p>
+<p style="text-align: right;">Right-aligned text</p>
 ```
 
-### Razmak
+### Spacing
 ```html
-<p style="margin: 20px;">Sa marginama</p>
-<p style="padding: 15px;">Sa padding-om</p>
+<p style="margin: 20px;">With margins</p>
+<p style="padding: 15px;">With padding</p>
 ```
 
 ---
 
-## 📝 Primeri Newsletter Sadržaja
+## 📝 Newsletter Content Examples
 
-### Primer 1: Jednostavan Newsletter
+### Example 1: Simple Newsletter
 ```html
-<h1>Mesečne Novosti</h1>
-<p>Poštovani pretplatnici,</p>
+<h1>Monthly News</h1>
+<p>Dear subscribers,</p>
 
-<p>Predstavljamo vam <strong>3 nove nekretnine</strong> koje su upravo ušle u našu ponudu.</p>
+<p>We are presenting <strong>3 new properties</strong> that have just entered our offer.</p>
 
-<h2>🏢 Luksuzni Stan - Centar</h2>
-<p>3-soban, 85m², potpuno renoviran.</p>
-<p style="color: #007bff; font-weight: bold;">Cena: 120,000 EUR</p>
+<h2>🏢 Luxury Apartment - Center</h2>
+<p>3-room, 85m², fully renovated.</p>
+<p style="color: #007bff; font-weight: bold;">Price: 120,000 EUR</p>
 
-<a href="https://example.com/property/1">Pogledaj detalje</a>
+<a href="https://example.com/property/1">View details</a>
 
 <hr>
 
 <p style="text-align: center; color: #666;">
-  Hvala što ste sa nama!
+  Thank you for being with us!
 </p>
 ```
 
-### Primer 2: Newsletter sa Slikama
+### Example 2: Newsletter with Images
 ```html
-<h1 style="color: #007bff; text-align: center;">Novo u Ponudi</h1>
+<h1 style="color: #007bff; text-align: center;">New in Our Offer</h1>
 
 <div style="margin: 20px 0;">
-  <h2>Vila sa Bazenom</h2>
-  <img src="https://example.com/vila.jpg" alt="Vila" width="500">
-  <p>Luksuzna vila sa bazenom i pogledom na more.</p>
+  <h2>Villa with a Pool</h2>
+  <img src="https://example.com/villa.jpg" alt="Villa" width="500">
+  <p>Luxury villa with a pool and a sea view.</p>
   <ul>
-    <li>5 spavaćih soba</li>
-    <li>300m² površine</li>
-    <li>2000m² placa</li>
+    <li>5 bedrooms</li>
+    <li>300m² of living space</li>
+    <li>2000m² plot</li>
   </ul>
-  <a href="https://example.com/property/2">Pogledaj više</a>
+  <a href="https://example.com/property/2">View more</a>
 </div>
 ```
 
-### Primer 3: Newsletter sa Tabelom
+### Example 3: Newsletter with a Table
 ```html
-<h1>Cenovnik Usluga</h1>
+<h1>Service Price List</h1>
 
 <table style="width: 100%; border-collapse: collapse;">
   <thead>
     <tr style="background-color: #007bff; color: white;">
-      <th style="padding: 10px; text-align: left;">Usluga</th>
-      <th style="padding: 10px; text-align: right;">Cena</th>
+      <th style="padding: 10px; text-align: left;">Service</th>
+      <th style="padding: 10px; text-align: right;">Price</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="padding: 10px; border-bottom: 1px solid #ddd;">Procena vrednosti</td>
+      <td style="padding: 10px; border-bottom: 1px solid #ddd;">Valuation</td>
       <td style="padding: 10px; text-align: right; border-bottom: 1px solid #ddd;">50 EUR</td>
     </tr>
     <tr>
-      <td style="padding: 10px; border-bottom: 1px solid #ddd;">Pravna pomoć</td>
+      <td style="padding: 10px; border-bottom: 1px solid #ddd;">Legal assistance</td>
       <td style="padding: 10px; text-align: right; border-bottom: 1px solid #ddd;">150 EUR</td>
     </tr>
   </tbody>
 </table>
 ```
 
-### Primer 4: Kompletna Marketing Kampanja
+### Example 4: Complete Marketing Campaign
 ```html
 <div style="text-align: center;">
-  <h1 style="color: #007bff;">🎉 Specijalna Ponuda!</h1>
-  <h2 style="color: #666;">Samo ovog meseca</h2>
+  <h1 style="color: #007bff;">🎉 Special Offer!</h1>
+  <h2 style="color: #666;">This month only</h2>
 </div>
 
 <div style="background-color: #fff3cd; padding: 20px; border-left: 4px solid #ffc107; margin: 20px 0;">
-  <strong>💰 POPUST 10%</strong> na sve stanove u centru grada!
+  <strong>💰 10% DISCOUNT</strong> on all apartments in the city center!
 </div>
 
-<h3>Izdvojene Nekretnine:</h3>
+<h3>Featured Properties:</h3>
 
 <div style="margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
-  <h4 style="margin-top: 0;">Stan 1 - Bulevar</h4>
-  <p>2-soban, 55m², 3. sprat</p>
+  <h4 style="margin-top: 0;">Apartment 1 - Bulevar</h4>
+  <p>2-room, 55m², 3rd floor</p>
   <p style="font-size: 20px; color: #007bff; font-weight: bold;">75,000 EUR</p>
-  <a href="https://example.com/property/1" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">Pogledaj</a>
+  <a href="https://example.com/property/1" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">View</a>
 </div>
 
 <div style="margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px;">
-  <h4 style="margin-top: 0;">Stan 2 - Dorćol</h4>
-  <p>3-soban, 72m², 5. sprat sa liftom</p>
+  <h4 style="margin-top: 0;">Apartment 2 - Dorćol</h4>
+  <p>3-room, 72m², 5th floor with elevator</p>
   <p style="font-size: 20px; color: #007bff; font-weight: bold;">98,000 EUR</p>
-  <a href="https://example.com/property/2" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">Pogledaj</a>
+  <a href="https://example.com/property/2" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">View</a>
 </div>
 
 <hr>
 
 <p style="text-align: center; color: #999; font-size: 12px;">
-  Ponuda važi do kraja meseca. Kontaktirajte nas za više informacija.
+  The offer is valid until the end of the month. Contact us for more information.
 </p>
 ```
 
 ---
 
-## 🔒 Sigurnost
+## 🔒 Security
 
-Sistem **automatski sanitizuje** HTML sadržaj:
-- ✅ Uklanja opasne tagove (`<script>`, `<iframe>`, itd.)
-- ✅ Filtrira XSS napade
-- ✅ Dozvoljava samo bezbedne URL scheme-e (`http`, `https`, `mailto`)
-- ✅ Dodaje `target="_blank"` i `rel="noopener noreferrer"` na linkove
+The system **automatically sanitizes** HTML content:
+- ✅ Removes dangerous tags (`<script>`, `<iframe>`, etc.)
+- ✅ Filters XSS attacks
+- ✅ Allows only safe URL schemes (`http`, `https`, `mailto`)
+- ✅ Adds `target="_blank"` and `rel="noopener noreferrer"` to links
 
 ---
 
 ## 💡 Best Practices
 
-### 1. Responsivnost
+### 1. Responsiveness
 ```html
-<!-- Slike uvek sa max-width -->
-<img src="url" alt="opis" style="max-width: 100%; height: auto;">
+<!-- Always set max-width on images -->
+<img src="url" alt="description" style="max-width: 100%; height: auto;">
 ```
 
-### 2. Boje
+### 2. Colors
 ```html
-<!-- Koristi hex boje ili rgb -->
-<p style="color: #007bff;">Plavi tekst</p>
-<p style="color: rgb(0, 123, 255);">RGB plavi</p>
+<!-- Use hex or rgb colors -->
+<p style="color: #007bff;">Blue text</p>
+<p style="color: rgb(0, 123, 255);">RGB blue</p>
 ```
 
-### 3. Linkovi
+### 3. Links
 ```html
-<!-- Uvek dodaj href -->
-<a href="https://example.com">Klikni ovde</a>
-<!-- NE samo: <a>Klikni ovde</a> -->
+<!-- Always add href -->
+<a href="https://example.com">Click here</a>
+<!-- NOT just: <a>Click here</a> -->
 ```
 
-### 4. Struktura
+### 4. Structure
 ```html
-<!-- Dobro strukturiran sadržaj -->
-<h1>Glavni Naslov</h1>
-<h2>Sekcija 1</h2>
-<p>Sadržaj sekcije...</p>
-<h2>Sekcija 2</h2>
-<p>Sadržaj sekcije...</p>
+<!-- Well-structured content -->
+<h1>Main Heading</h1>
+<h2>Section 1</h2>
+<p>Section content...</p>
+<h2>Section 2</h2>
+<p>Section content...</p>
 ```
 
 ---
 
-## ⚠️ Ograničenja
+## ⚠️ Limitations
 
-**Nisu podržani:**
-- ❌ `<script>` tagovi (JavaScript)
+**Not supported:**
+- ❌ `<script>` tags (JavaScript)
 - ❌ `<iframe>`, `<embed>`, `<object>`
-- ❌ `<form>` elementi
+- ❌ `<form>` elements
 - ❌ `data:` URL scheme
-- ❌ Inline event handlers (`onclick`, `onload`, itd.)
+- ❌ Inline event handlers (`onclick`, `onload`, etc.)
 
 ---
 
-## 🧪 Testiranje
+## 🧪 Testing
 
-Pre slanja newsletter-a:
-1. Testiraj HTML u [HTML Viewer](https://htmledit.squarefree.com/)
-2. Proveri kako izgleda na mobilnom (responsive)
-3. Pošalji test email sebi prvo
-4. Proveri da svi linkovi rade
+Before sending a newsletter:
+1. Test the HTML in an [HTML Viewer](https://htmledit.squarefree.com/)
+2. Check how it looks on mobile (responsive)
+3. Send a test email to yourself first
+4. Verify that all links work
 
 ---
 
-## 📧 Primer Admin Forme
+## 📧 Example Admin Form
 
-U admin panelu, newsletter forma izgleda ovako:
+In the admin panel, the newsletter form looks like this:
 
 ```
-Subject: [Mesečne Novosti - Januar 2026]
+Subject: [Monthly News - January 2026]
 
 Content:
 ┌─────────────────────────────────────────┐
-│ <h1>Dobrodošli u Januar</h1>           │
+│ <h1>Welcome to January</h1>            │
 │                                          │
-│ <p>Predstavljamo <strong>5 novih       │
-│ nekretnina</strong> u našoj ponudi.</p> │
+│ <p>We are presenting <strong>5 new     │
+│ properties</strong> in our offer.</p>   │
 │                                          │
-│ <a href="https://...">Pogledaj sve</a>  │
+│ <a href="https://...">View all</a>      │
 └─────────────────────────────────────────┘
 
 [Send to Selected] / [Send to All Active]
@@ -301,10 +301,10 @@ Content:
 
 ---
 
-**Napomena:** Sav HTML sadržaj se automatski procesira i sanitizuje pre slanja. Ne moraš brinuti o bezbednosti!
+**Note:** All HTML content is automatically processed and sanitized before sending. You do not need to worry about security!
 
 ---
 
-**Datum:** Januar 2026  
-**Verzija:** 2.0  
+**Date:** January 2026  
+**Version:** 2.0  
 **Backend:** NestJS + Nodemailer + sanitize-html

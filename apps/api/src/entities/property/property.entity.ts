@@ -81,7 +81,7 @@ export class Property {
   @Column({ type: 'int', nullable: true })
   floor?: number;
 
-  // Room structure: garsonjera, jednosoban, dvosoban, trosoban, četvorosoban, petosoban i veći, etc.
+  // Room structure values: garsonjera, jednosoban, dvosoban, trosoban, četvorosoban, petosoban i veći, etc.
   @Column({ type: 'varchar', length: 50, nullable: true })
   roomStructure?: string;
 

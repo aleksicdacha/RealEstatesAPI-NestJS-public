@@ -1,25 +1,25 @@
 # 🏠 Real Estate Platform - Monorepo
 
-Moderni real estate platform sa **NestJS API-jem** i **Next.js** frontend aplikacijama organizovan kao **Turborepo monorepo**.
+A modern real estate platform with a **NestJS API** and **Next.js** frontend applications organized as a **Turborepo monorepo**.
 
 ---
 
-## 📁 Monorepo Struktura
+## 📁 Monorepo Structure
 
 ```
 RealEstatesAPI-NestJS/
 ├── apps/
-│   ├── api/                    # NestJS Backend API (TODO: premestiti src/)
-│   ├── admin-web/              # Admin Panel (TODO: premestiti admin-frontend/)
-│   └── user-web/               # 🆕 User-facing aplikacija ✅
+│   ├── api/                    # NestJS Backend API (TODO: move src/)
+│   ├── admin-web/              # Admin Panel (TODO: move admin-frontend/)
+│   └── user-web/               # 🆕 User-facing application ✅
 ├── packages/
-│   ├── types/                  # ✅ Deljeni TypeScript tipovi
+│   ├── types/                  # ✅ Shared TypeScript types
 │   ├── api-client/             # ✅ API client
-│   ├── utils/                  # ✅ Utility funkcije  
-│   ├── ui/                     # TODO: Deljene UI komponente
-│   └── config/                 # TODO: Deljene konfiguracije
-├── turbo.json                  # ✅ Turborepo konfiguracija
-├── pnpm-workspace.yaml         # ✅ Workspace definicija
+│   ├── utils/                  # ✅ Utility functions
+│   ├── ui/                     # TODO: Shared UI components
+│   └── config/                 # TODO: Shared configurations
+├── turbo.json                  # ✅ Turborepo configuration
+├── pnpm-workspace.yaml         # ✅ Workspace definition
 └── package.json                # ✅ Root package.json
 ```
 
@@ -27,36 +27,36 @@ RealEstatesAPI-NestJS/
 
 ## 🚀 Quick Start
 
-### Instalacija
+### Installation
 
 ```bash
 npm install
-# ili
-pnpm install  # preporučeno
+# or
+pnpm install  # recommended
 ```
 
-### Development - Sve Aplikacije
+### Development - All Applications
 
 ```bash
-npm run dev              # Sve aplikacije
-npm run dev:api          # Samo API (port 3000)
-npm run dev:admin        # Samo Admin (port 3001)
-npm run dev:user         # Samo User Web (port 3002)
+npm run dev              # All applications
+npm run dev:api          # API only (port 3000)
+npm run dev:admin        # Admin only (port 3001)
+npm run dev:user         # User Web only (port 3002)
 ```
 
 ### Build
 
 ```bash
-npm run build            # Build sve
-npm run build:user       # Build samo user-web
+npm run build            # Build everything
+npm run build:user       # Build user-web only
 ```
 
 ---
 
-## 📦 Aplikacije
+## 📦 Applications
 
 ### 🌐 User Web - http://localhost:3002
-**Javna web aplikacija za korisnike**
+**Public web application for users**
 
 **Stack:**
 - Next.js 15 (App Router)
@@ -67,21 +67,21 @@ npm run build:user       # Build samo user-web
 - next-intl (SR/EN)
 
 **Features:**
-- 🏠 Homepage sa search barom
-- 🔍 Napredna pretraga nekretnina
-- 🗺️ Interaktivna mapa sa markerima
-- 📸 Galerija slika
-- 📱 Full responsive (mobile-first)
-- 🌍 Multi-language (Srpski/English)
+- 🏠 Homepage with search bar
+- 🔍 Advanced property search
+- 🗺️ Interactive map with markers
+- 📸 Image gallery
+- 📱 Fully responsive (mobile-first)
+- 🌍 Multi-language (Serbian/English)
 - 💾 Featured properties
-- 📞 Kontakt forma
+- 📞 Contact form
 
-**Inspiracija:** CityExpert.rs UI/UX
+**Inspiration:** CityExpert.rs UI/UX
 
 ---
 
 ### 🔐 Admin Web - http://localhost:3001
-**Admin panel za upravljanje**
+**Administration panel for management**
 
 **Stack:**
 - Next.js 15
@@ -120,22 +120,22 @@ npm run build:user       # Build samo user-web
 ## 📚 Shared Packages
 
 ### `@repo/types`
-TypeScript tipovi za ceo projekat
+TypeScript types for the entire project
 
 ```typescript
 import { Property, PropertyType, TransactionType } from '@repo/types';
 ```
 
 **Exports:**
-- Property, Client, User interfejsi
+- Property, Client, User interfaces
 - Enums (PropertyType, PropertyStatus, etc.)
-- API response tipovi
-- Pagination tipovi
+- API response types
+- Pagination types
 
 ---
 
 ### `@repo/api-client`
-Centralizovani type-safe API client
+Centralized type-safe API client
 
 ```typescript
 import { apiClient } from '@repo/api-client';
@@ -148,7 +148,7 @@ const properties = await apiClient.getProperties({
 ```
 
 **Features:**
-- Axios sa interceptorima
+- Axios with interceptors
 - Auto JWT token handling
 - Type-safe calls
 - Error handling
@@ -156,7 +156,7 @@ const properties = await apiClient.getProperties({
 ---
 
 ### `@repo/utils`
-Utility funkcije
+Utility functions
 
 ```typescript
 import { formatPrice, getPropertyTypeLabel } from '@repo/utils';
@@ -166,12 +166,12 @@ getPropertyTypeLabel('APARTMENT', 'sr') // "Stan"
 ```
 
 **Functions:**
-- `formatPrice()` - Format cene
-- `formatArea()` - Format kvadrature
-- `formatDate()` - Format datuma
-- `getPropertyTypeLabel()` - Prevodi tipove
+- `formatPrice()` - Format price
+- `formatArea()` - Format area
+- `formatDate()` - Format date
+- `getPropertyTypeLabel()` - Translate property types
 - `generatePropertySlug()` - URL slugs
-- `calculateMortgage()` - Kalkulacija kredita
+- `calculateMortgage()` - Mortgage calculation
 - `debounce()` - Debounce helper
 - `cn()` - ClassName utility
 
@@ -179,23 +179,23 @@ getPropertyTypeLabel('APARTMENT', 'sr') // "Stan"
 
 ## 🛠️ Development
 
-### Dodavanje Paketa
+### Adding Packages
 
 ```bash
-# Za aplikaciju
+# For an application
 pnpm add axios --filter user-web
 
-# Za workspace package
+# For a workspace package
 pnpm add react --filter @repo/ui
 
 # Root dependency
 pnpm add -w turbo
 ```
 
-### Korišćenje Workspace Paketa
+### Using Workspace Packages
 
 ```typescript
-// U apps/user-web
+// In apps/user-web
 import { Property } from '@repo/types';
 import { formatPrice } from '@repo/utils';
 import { apiClient } from '@repo/api-client';
@@ -204,10 +204,10 @@ const property: Property = await apiClient.getProperty(1);
 const price = formatPrice(property.price);
 ```
 
-### Kreiranje Komponente
+### Creating a Component
 
 ```bash
-# U user-web
+# In user-web
 touch apps/user-web/components/PropertyCard.tsx
 ```
 
@@ -244,20 +244,20 @@ SMTP_PASSWORD=your_password
 ## 📝 Roadmap
 
 ### Phase 1: Monorepo Setup ✅
-- [x] Turborepo konfiguracija
+- [x] Turborepo configuration
 - [x] Workspace packages (types, api-client, utils)
 - [x] User-web Next.js app
 - [x] Multi-language support
 
 ### Phase 2: User Frontend (In Progress)
-- [ ] Property listing stranica
-- [ ] Property details stranica
-- [ ] Google Maps integracija
+- [ ] Property listing page
+- [ ] Property details page
+- [ ] Google Maps integration
 - [ ] Advanced filters
-- [ ] Contact forma
+- [ ] Contact form
 - [ ] Responsive navigation
 - [ ] Footer
-- [ ] SEO optimizacija
+- [ ] SEO optimization
 
 ### Phase 3: Integration
 - [ ] API integration
@@ -267,9 +267,9 @@ SMTP_PASSWORD=your_password
 - [ ] Loading states
 
 ### Phase 4: Refactoring
-- [ ] Premesti `src/` → `apps/api/`
-- [ ] Premesti `admin-frontend/` → `apps/admin-web/`
-- [ ] Kreiraj `@repo/ui` package
+- [ ] Move `src/` → `apps/api/`
+- [ ] Move `admin-frontend/` → `apps/admin-web/`
+- [ ] Create `@repo/ui` package
 - [ ] Docker Compose update
 - [ ] CI/CD pipeline
 

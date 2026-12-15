@@ -1,27 +1,27 @@
 # Public API Security Implementation
 
-## Pregled
+## Overview
 
-Implementirana je separacija između admin i public API-ja kako bi se zaštitili osetljivi podaci od potencijalnih kupaca koji pregledaju nekretnine na user-web aplikaciji.
+A separation between the admin and public API has been implemented to protect sensitive data from potential buyers browsing properties on the user-web application.
 
-## Arhitektura
+## Architecture
 
 ### 1. **Public DTO** (`PublicPropertyDto`)
-Definiše koje podatke kupci mogu da vide:
-- ✅ **Javni podaci**: cena, površina, adresa, tip, status, slike, itd.
-- ❌ **Skriveni podaci**: `salePrice`, `comment`, `client`, `createdAt`, `updatedAt`
+Defines which data buyers can see:
+- ✅ **Public data**: price, area, address, type, status, images, etc.
+- ❌ **Hidden data**: `salePrice`, `comment`, `client`, `createdAt`, `updatedAt`
 
-### 2. **Endpointi**
+### 2. **Endpoints**
 
-#### Admin Endpointi (sa svim podacima)
-- `GET /v1/properties` - Lista svih nekretnina
-- `GET /v1/properties/:guid` - Pojedinačna nekretnina
+#### Admin Endpoints (full data)
+- `GET /v1/properties` - List of all properties
+- `GET /v1/properties/:guid` - Single property
 
-#### Public Endpointi (sanitizovani podaci)
-- `GET /v1/properties/public` - Lista nekretnina za kupce
-- `GET /v1/properties/public/:guid` - Detalji nekretnine za kupce
+#### Public Endpoints (sanitized data)
+- `GET /v1/properties/public` - List of properties for buyers
+- `GET /v1/properties/public/:guid` - Property details for buyers
 
-### 3. **Implementacija**
+### 3. **Implementation**
 
 **Backend (NestJS)**:
 ```typescript
@@ -33,55 +33,55 @@ async findAllPublic(options: FilterPropertyDto): Promise<Pagination<PublicProper
 }
 
 private transformToPublicDto(property: Property): PublicPropertyDto {
-  // Eksplicitno vraća samo dozvoljene podatke
-  // Automatski isključuje: salePrice, comment, client, timestamps
+  // Explicitly returns only allowed data
+  // Automatically excludes: salePrice, comment, client, timestamps
 }
 ```
 
 **Frontend (user-web)**:
 ```typescript
-// Koristi /properties/public endpoint
+// Uses the /properties/public endpoint
 const url = `${API_BASE_URL}/properties/public?${queryParams}`;
 ```
 
-## Skriveni Podaci
+## Hidden Data
 
-### 1. **salePrice** (Prodajna cena za agenciju)
-- **Razlog**: Interna cena za vlasnika, ne treba da bude vidljiva kupcima
-- **Alternativa**: Pokazuje se samo `price` (javna tražena cena)
+### 1. **salePrice** (Agency sale price)
+- **Reason**: Internal price for the owner; it must not be visible to buyers
+- **Alternative**: Only `price` (the public asking price) is shown
 
-### 2. **comment** (Interni komentari)
-- **Razlog**: Privatne beleške agenta ili admin korisnika
-- **Primer**: "Vlasnik spreman na popust", "Hitno prodaje", itd.
+### 2. **comment** (Internal comments)
+- **Reason**: Private notes from an agent or admin user
+- **Example**: "Owner is willing to negotiate", "Urgent sale", etc.
 
-### 3. **client** (Informacije o vlasniku)
-- **Razlog**: Zaštita privatnosti vlasnika
-- **Podaci**: ime, telefon, email, adresa vlasnika
-- **Alternativa**: Kupci kontaktiraju agenciju, ne vlasnika direktno
+### 3. **client** (Owner information)
+- **Reason**: Protecting the owner's privacy
+- **Data**: owner's name, phone, email, address
+- **Alternative**: Buyers contact the agency, not the owner directly
 
-### 4. **createdAt / updatedAt** (Metapodaci)
-- **Razlog**: Interni podaci za administraciju
-- **Upotreba**: Praćenje kada je nekretnina dodata/ažurirana
+### 4. **createdAt / updatedAt** (Metadata)
+- **Reason**: Internal data for administration
+- **Usage**: Tracking when a property was added/updated
 
-## Testiranje
+## Testing
 
 ```bash
-# Lista nekretnina - uporedi admin vs public
+# Property list - compare admin vs public
 curl "http://localhost:3000/v1/properties?limit=1" | jq '.items[0] | keys'
 curl "http://localhost:3000/v1/properties/public?limit=1" | jq '.items[0] | keys'
 
-# Pojedinačna nekretnina
+# Single property
 curl "http://localhost:3000/v1/properties/:guid" | jq 'keys'
 curl "http://localhost:3000/v1/properties/public/:guid" | jq 'keys'
 ```
 
-## Benefiti
+## Benefits
 
-1. **Security by Design**: Podrazumevano sakrivanje osetljivih podataka
-2. **Type Safety**: TypeScript validacija kroz DTO
-3. **Maintainability**: Jasna separacija admin vs public logike
-4. **Compliance**: Zaštita privatnosti vlasnika i internih podataka
-5. **Developer Tools**: Kupci ne mogu videti osetljive podatke čak ni u dev tools
+1. **Security by Design**: Sensitive data is hidden by default
+2. **Type Safety**: TypeScript validation through DTOs
+3. **Maintainability**: Clear separation of admin vs public logic
+4. **Compliance**: Protection of owner privacy and internal data
+5. **Developer Tools**: Buyers cannot see sensitive data even in dev tools
 
 ## Files Modified
 
@@ -92,6 +92,6 @@ curl "http://localhost:3000/v1/properties/public/:guid" | jq 'keys'
 
 ## Deployment Notes
 
-- **Backend**: Samo backend (API, Postgres, Redis) ide kroz Docker
-- **Frontends**: Admin-web i user-web direktno kroz npm (hot reload za razvoj)
-- **Production**: Razmotriti CORS i rate limiting za public endpointe
+- **Backend**: Only the backend (API, Postgres, Redis) runs through Docker
+- **Frontends**: Admin-web and user-web run directly via npm (hot reload for development)
+- **Production**: Consider CORS and rate limiting for public endpoints

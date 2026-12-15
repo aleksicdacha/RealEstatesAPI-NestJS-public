@@ -12,7 +12,7 @@ export default {
         sans: ['var(--font-main)', 'system-ui', 'sans-serif'],
       },
       colors: {
-        // Glavna boja brenda - brand orange
+        // Main brand color - brand orange
         brand: {
           '50': '#fff7ed',
           '100': '#ffedd5',

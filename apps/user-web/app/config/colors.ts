@@ -1,32 +1,32 @@
 /**
  * Color Configuration
  * 
- * Ovde možete promeniti glavne boje za celu aplikaciju.
- * Sve boje se koriste kroz Tailwind klase (brand-50, brand-600, itd.)
+ * Change the main colors for the entire application here.
+ * All colors are used through Tailwind classes (brand-50, brand-600, etc.)
  * 
- * Za promenu boje:
- * 1. Promenite HEX vrednosti ispod
- * 2. Restart dev server (npm run dev:user)
+ * To change a color:
+ * 1. Update the HEX values below
+ * 2. Restart the dev server (npm run dev:user)
  * 
- * Generator paleta: https://uicolors.app/create
+ * Palette generator: https://uicolors.app/create
  */
 
-// GLAVNA BOJA BRENDA (trenutno narandžasta)
+// MAIN BRAND COLOR (currently orange)
 export const brandColors = {
-  50: '#fff7ed',   // Najsvetlija nijansa (backgrounds, hover states)
-  100: '#ffedd5',  // Vrlo svetla
-  200: '#fed7aa',  // Svetla
-  300: '#fdba74',  // Srednje svetla
-  400: '#fb923c',  // Srednja svetla
-  500: '#f97316',  // Srednja (base)
-  600: '#ea580c',  // Glavna boja buttona, ikonica (PRIMARY)
-  700: '#c2410c',  // Tamnija (hover states za buttone)
-  800: '#9a3412',  // Tamna
-  900: '#7c2d12',  // Najtamnija
-  950: '#431407',  // Ekstra tamna
+  50: '#fff7ed',   // Lightest shade (backgrounds, hover states)
+  100: '#ffedd5',  // Very light
+  200: '#fed7aa',  // Light
+  300: '#fdba74',  // Medium light
+  400: '#fb923c',  // Medium light
+  500: '#f97316',  // Medium (base)
+  600: '#ea580c',  // Main color for buttons and icons (PRIMARY)
+  700: '#c2410c',  // Darker (button hover states)
+  800: '#9a3412',  // Dark
+  900: '#7c2d12',  // Darkest
+  950: '#431407',  // Extra dark
 };
 
-// ALTERNATIVNO - Plava boja (zakomentarisano)
+// ALTERNATIVE - Blue (commented out)
 /*
 export const brandColors = {
   50: '#eff6ff',
@@ -43,7 +43,7 @@ export const brandColors = {
 };
 */
 
-// ALTERNATIVNO - Zelena boja
+// ALTERNATIVE - Green
 /*
 export const brandColors = {
   50: '#f0fdf4',
@@ -60,7 +60,7 @@ export const brandColors = {
 };
 */
 
-// ALTERNATIVNO - Ljubičasta boja
+// ALTERNATIVE - Purple
 /*
 export const brandColors = {
   50: '#faf5ff',
@@ -77,5 +77,5 @@ export const brandColors = {
 };
 */
 
-// Izvoz za Tailwind config
+// Export for Tailwind config
 export default brandColors;

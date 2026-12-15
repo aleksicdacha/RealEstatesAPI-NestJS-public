@@ -155,10 +155,10 @@ Environment variable: `GEMINI_API_KEY` (optional - has fallback system)
 
 Example newsletter content:
 ```html
-<h1>Mesečne Novosti</h1>
-<p>Predstavljamo <strong>3 nove nekretnine</strong>.</p>
-<img src="url" alt="slika">
-<a href="link">Pogledaj više</a>
+<h1>Monthly News</h1>
+<p>We are presenting <strong>3 new properties</strong>.</p>
+<img src="url" alt="image">
+<a href="link">View more</a>
 ```
 
 ## Data Model Quirks ⚠️
