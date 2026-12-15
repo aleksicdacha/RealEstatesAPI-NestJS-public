@@ -10,8 +10,8 @@
 | Document | Description |
 |----------|-------------|
 | [README.md](README.md) | Project overview, quick start, architecture |
-| [LOCAL_DEVELOPMENT_GUIDE.md](LOCAL_DEVELOPMENT_GUIDE.md) | Complete setup/develop/deploy guide (Docker + manual) |
-| [QUICK_REFERENCE.md](QUICK_REFERENCE.md) | Daily commands, URLs, enums, deploy cheat sheet |
+| [LOCAL_DEVELOPMENT_GUIDE.md](LOCAL_DEVELOPMENT_GUIDE.md) | Complete local setup/development guide (Docker + manual) |
+| [QUICK_REFERENCE.md](QUICK_REFERENCE.md) | Daily commands, URLs, and enums cheat sheet |
 | [fresh-start.sh](fresh-start.sh) | One-command setup script (interactive Docker/manual) |
 
 ## Architecture & Security
@@ -31,21 +31,11 @@
 | [documentation/NEWSLETTER_HTML_GUIDE.md](documentation/NEWSLETTER_HTML_GUIDE.md) | Newsletter HTML sanitization & allowed tags |
 | [documentation/SEEDING_GUIDE.md](documentation/SEEDING_GUIDE.md) | Database seeding procedures |
 
-## Deployment & Infrastructure
-
-| Document | Description |
-|----------|-------------|
-| [REMOVED.md](REMOVED.md) | Production deployment procedure |
-| [REMOVED.md](REMOVED.md) | REMOVED server-specific setup |
-| [REMOVED.md](REMOVED.md) | CI/CD secrets and workflow configuration |
-
 ## Scripts
 
 | Script | Description |
 |--------|-------------|
 | [scripts/setup-local-dev.sh](scripts/setup-local-dev.sh) | Automated local dev environment setup |
-| [scripts/setup-production.sh](scripts/setup-production.sh) | Production environment setup |
-| [scripts/deploy-production.sh](scripts/deploy-production.sh) | Production deployment execution |
 | [scripts/reset-and-seed-db.sh](scripts/reset-and-seed-db.sh) | Database reset + seed |
-| [scripts/verify-system.sh](scripts/verify-system.sh) | System health verification |
-| [scripts/README.md](scripts/README.md) | Scripts directory documentation |
+| [scripts/verify-system.sh](scripts/verify-system.sh) | Local system health verification |
+| [scripts/README.md](scripts/README.md) | Local development scripts documentation |

@@ -15,9 +15,7 @@
 | **Type** | Turborepo monorepo (TypeScript strict) |
 | **Owner** | Dalibor Aleksić (`aleksic.dacha@gmail.com`) |
 | **Domain** | Real estate agency management — Niš, Serbia |
-| **Production URL** | https://www.example.com |
-| **Server** | REMOVED VPS `localhost` (Ubuntu 24.04, CPX22: 2vCPU/4GB/80GB) |
-| **Portfolio** | `aleksicdacha/portfolio` — Angular 19 SPA on same server (port 80) |
+| **Deployment policy** | Local development only — live deployments prohibited |
 
 ---
 
@@ -36,55 +34,23 @@ RealEstatesAPI-NestJS/          ← Turborepo monorepo (npm workspaces)
 │   ├── api-client/             ← ⚠️ DEAD CODE — broken, unused by any app
 │   └── utils/                  ← Shared utility functions
 ├── seeds/                      ← TypeScript seed scripts
-├── scripts/                    ← Setup, deploy, verify shell scripts
+├── scripts/                    ← Local setup and verification scripts
 ├── documentation/              ← Essential guides
 ├── e2e/                        ← Playwright E2E tests (69 tests)
 ├── postman/                    ← API testing collection
 └── .github/
     ├── AGENTS.md               ← Living project context + change log
     ├── copilot-instructions.md ← AI coding instructions
-    └── workflows/              ← GitHub Actions CI/CD
-
-portfolio/                      ← Angular 19 SPA (separate repo, same server)
-├── src/app/data/profile.ts     ← ALL personal content (single source)
-├── src/app/data/design.config.ts ← Design variant toggle
-├── src/styles/_tokens.scss     ← CSS custom properties + accent color HSL
-└── deploy/                     ← Nginx configs, server hardening, deploy playbook
+    └── workflows/              ← GitHub Actions tests & security scans
 ```
 
-### 2.2 Production Deployment Architecture
+### 2.2 Hosting Policy
 
-```
-REMOVED VPS localhost (Ubuntu 24.04)
-│
-├── Nginx (reverse proxy)
-│   ├── :80         → Portfolio (Angular SPA, /root/Portfolio)
-│   ├── :8090       → NestJS API (proxy → 127.0.0.1:3000)
-│   ├── :8081       → Admin Web (proxy → 127.0.0.1:3001)
-│   └── :8082       → User Web (proxy → 127.0.0.1:3002)
-│
-├── Docker Compose (REMOVED)
-│   ├── postgres:16-alpine     (127.0.0.1:5432)
-│   ├── redis:7-alpine         (127.0.0.1:6379)
-│   ├── api (NestJS)           (127.0.0.1:3000)
-│   ├── admin-web (Next.js)    (127.0.0.1:3001)
-│   └── user-web (Next.js)     (127.0.0.1:3002)
-│
-├── PM2 (alternative/fallback, REMOVED)
-│   ├── realestates-api        (fork, max 450MB)
-│   ├── realestates-admin      (fork, max 450MB)
-│   └── realestates-user       (fork, max 450MB)
-│
-├── Security layers
-│   ├── UFW (allow 22, 80, 443, 8081, 8082, 8090, 8091)
-│   ├── fail2ban (SSH + nginx jails)
-│   ├── SSH hardened (key-only, MaxAuthTries 3, no root password)
-│   └── Daily security scan (daily-security-scan.sh)
-│
-└── GitHub Actions CI/CD
-    Pipeline: test → e2e → deploy
-    Deploy triggers: push to master (auto-deploys to REMOVED)
-```
+This repository is for **local development and testing only**.
+
+- Live server deployments from this repository are **strictly prohibited**.
+- Do not add deployment workflows, SSH/rsync commands, production host configuration, server credentials, or live-environment secrets.
+- GitHub Actions may only run tests and security scans.
 
 ### 2.3 Tech Stack
 
@@ -97,7 +63,7 @@ REMOVED VPS localhost (Ubuntu 24.04)
 | Build | Turborepo, npm workspaces |
 | AI | Google Gemini Pro (chatbot with fallback mode) |
 | Testing | Jest (unit), Playwright (E2E, 69 tests) |
-| Deployment | Docker Compose, PM2, Nginx, GitHub Actions |
+| Deployment | Local development only — live deployment prohibited |
 | Email | Nodemailer, sanitize-html (newsletter) |
 | Maps | @react-google-maps/api, @googlemaps/markerclusterer |
 
@@ -347,9 +313,9 @@ npm run test:e2e:report
 
 ---
 
-## 7. CI/CD Pipeline
+## 7. CI Pipeline
 
-Pipeline: `test → e2e → deploy` (deploy blocked unless both pass)
+Test and security-scan workflows run on GitHub Actions; deployment workflows are prohibited.
 
 **Key CI constraints:**
 - Only `npm ci` at workspace root — never inside subdirectories (breaks hoisting)
@@ -357,11 +323,8 @@ Pipeline: `test → e2e → deploy` (deploy blocked unless both pass)
 - `CORS_ORIGIN` must include `http://127.0.0.1:*` variants (Playwright uses 127.0.0.1)
 - `data-source.ts` has `synchronize: true` — no migrations needed in CI
 
-**GitHub Secrets required:**
-- `LIVE_HOST` — `localhost`
-- `LIVE_USER` — `root`
-- `LIVE_SSH_KEY` — Private SSH key
-- `ALERT_EMAIL_USER` / `ALERT_EMAIL_PASSWORD` — Gmail App Password
+**GitHub Secrets:**
+- `ALERT_EMAIL_USER` / `ALERT_EMAIL_PASSWORD` — Gmail App Password for security scan alerts
 
 ---
 
@@ -403,43 +366,19 @@ NEXT_PUBLIC_RECAPTCHA_SITE_KEY=your_key_here
 
 ---
 
-## 9. Production Deployment
+## 9. Deployment Policy
 
-### Quick Deploy
-```bash
-# From portfolio/deploy/ directory
-./REMOVED deploy-realestate    # Push to master → GitHub Actions auto-deploys
-./REMOVED deploy-portfolio     # Build + rsync Angular to server + reload nginx
-./REMOVED deploy-nginx         # Sync nginx configs + test + reload
-./REMOVED run-migrations       # Run TypeORM migrations in Docker container
-./REMOVED status              # Show live status of all services
-./REMOVED logs api            # Tail logs (api | admin | user | nginx)
-./REMOVED test                # Run all verification tests
-```
+**Live server deployment from this repository is prohibited.**
 
-### Docker Compose (Production)
-```bash
-docker compose -f REMOVED up -d
-```
-
-### PM2 (Alternative)
-```bash
-npm run build && pm2 start REMOVED
-```
-
-### Nginx Public Ports
-| App | Internal | Public |
-|-----|----------|--------|
-| Portfolio | :80 | :80 |
-| API | :3000 | :8090 |
-| Admin | :3001 | :8081 |
-| User Web | :3002 | :8082 |
+- Repository is local-development only.
+- Do not add/deploy workflows, production compose files, PM2 configs, Nginx configs, or server credentials.
+- Use `npm run dev` and local Docker services for development.
 
 ---
 
 ## 10. Portfolio (Angular 19 SPA)
 
-Separate repo: `aleksicdacha/portfolio`. Deployed alongside RealEstates on same REMOVED server.
+Separate repo: `aleksicdacha/portfolio`.
 
 ### Key Files
 | File | Purpose |
@@ -447,8 +386,6 @@ Separate repo: `aleksicdacha/portfolio`. Deployed alongside RealEstates on same 
 | `src/app/data/profile.ts` | **ALL personal content** — name, experience, projects, skills, contact |
 | `src/app/data/design.config.ts` | Design variant toggle (EDITORIAL or BRUTALIST) |
 | `src/styles/_tokens.scss` | CSS custom properties, spacing scale, accent color HSL |
-| `deploy/nginx/` | Nginx configs for all sites on the server |
-| `deploy/REMOVED` | Unified deploy script for all projects |
 
 ### Design System
 - **Fonts**: Inter (body/UI), Fraunces variable (display/headlines)
@@ -457,11 +394,9 @@ Separate repo: `aleksicdacha/portfolio`. Deployed alongside RealEstates on same 
 - **Variants**: `editorial` (clean, rounded) or `brutalist` (thick borders, no radius)
 - **Theme**: Light/dark toggle, persisted to localStorage
 
-### Build & Deploy
+### Build
 ```bash
 npm run build:prod              # Output: dist/portfolio/browser/
-# Manual deploy:
-./deploy/REMOVED deploy-portfolio
 ```
 
 ---
@@ -479,7 +414,7 @@ npm run build:prod              # Output: dist/portfolio/browser/
 9. **CORS in tests**: Include both `localhost` and `127.0.0.1` variants in `CORS_ORIGIN`
 10. **Seed is skip-if-seeded** by default — use `npm run seed:force` to re-seed
 11. **Database in CI**: `data-source.ts` has `synchronize: true` — no migrations needed
-12. **Production DB ports**: Bound to `127.0.0.1` only (loopback) — never internet-exposed
+12. **Local DB ports**: Bound to localhost only — never exposed publicly
 13. **Docker dist/ permissions**: If Docker API container ran before local dev, `sudo rm -rf apps/api/dist`
 14. **@repo/types build**: Must run `cd packages/types && npm run build` after any interface change
 15. **@repo/api-client is dead code**: Not imported by any app — has import errors, SSR-unsafe localStorage
@@ -495,21 +430,14 @@ npm run build:prod              # Output: dist/portfolio/browser/
 | `.github/AGENTS.md` | Living project context with full change log |
 | `.github/copilot-instructions.md` | AI coding instructions and patterns |
 | `documentation/SECURITY-PUBLIC-API.md` | Public/admin API separation (CRITICAL) |
-| `REMOVED.md` | Production deployment procedure |
-| `REMOVED.md` | REMOVED server-specific setup |
-| `REMOVED.md` | CI/CD secrets and workflow config |
 | `documentation/CHATBOT_GUIDE.md` | Google Gemini AI chatbot setup & testing |
 | `documentation/NEWSLETTER_HTML_GUIDE.md` | Newsletter HTML sanitization |
-| `documentation/MONOREPO_README.md` | Turborepo monorepo structure (Serbian) |
+| `documentation/MONOREPO_README.md` | Turborepo monorepo structure |
 | `apps/api/src/app.module.ts` | NestJS root module (DB, i18n, throttling) |
 | `apps/api/src/entities/property/property.repository.ts` | Canonical repository pattern |
 | `apps/user-web/lib/api.ts` | Frontend API client (public endpoints only) |
-| `REMOVED` | PM2 production process config |
-| `REMOVED` | Production Docker orchestration |
 | `turbo.json` | Turborepo task pipeline |
 | `postman/Real-Estate-API-v2-Complete.postman_collection.json` | API testing |
-| `portfolio/deploy/REMOVED` | Unified deploy script |
-| `portfolio/deploy/SERVER_SETUP.md` | REMOVED server setup guide |
 
 ---
 
@@ -558,7 +486,7 @@ Full codebase audit performed. Overall score: **7.5/10** — solid foundation, t
 - Exception handling: TypeORM error codes mapped to HTTP exceptions
 - E2E testing: 69 Playwright tests, 3 projects, proper fixtures
 - Jest testing: `Test.createTestingModule()`, mock factories
-- CI/CD: `test → e2e → deploy` pipeline with PostgreSQL/Redis services
+- CI: `test → e2e → security scan` workflows with PostgreSQL/Redis services
 - I18n: Full SR/EN via next-intl (user-web) + nestjs-i18n (API)
 - Enum consistency: All lowercase-with-dashes after casing migration
 
@@ -602,4 +530,5 @@ Current resolved versions (2026-06-14):
 | 2026-06-08 | DEEPSEEK.md created | Initial DeepSeek AI context file — mirrors CLAUDE.md, copilot-instructions.md, AGENTS.md with full ecosystem view |
 | 2026-06-14 | Deep analysis completed | Full codebase audit: NestJS API, TypeORM entities, Next.js apps, shared packages, testing, CI/CD. 17 issues found (2 critical, 5 high, 7 medium). Overall score 7.5/10. |
 | 2026-06-14 | Security bumps | axios 1.15.1→1.18.0 (9 HIGH), next 15.5.15→15.5.19 (13→1 MEDIUM), uuid 11.1.0→11.1.1 (1 HIGH). Added root overrides. |
+| 2026-12-15 | Deployment capability removed | Removed all live-server deployment context from repository; live deployments are prohibited. |
 | 2026-06-14 | security-scan.yml fix | Fixed secrets context access warnings — moved from job-level `env:` to step-level `env:` in notify job. Added `continue-on-error: true`. |

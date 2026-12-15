@@ -304,7 +304,7 @@ async sendMessage() { ... }
 
 ---
 
-## ✅ Pre-Production Checklist
+## ✅ Pre-Release Checklist
 
 - [ ] Added Gemini API key
 - [ ] Tested all types of questions

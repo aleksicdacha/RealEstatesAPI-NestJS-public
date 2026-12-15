@@ -229,16 +229,12 @@ npm run seed:dev
 
 ---
 
-## 🎯 Production vs Development
+## 🎯 Local Development Only
 
 ### ⚠️ IMPORTANT: This seed is for LOCAL DEVELOPMENT ONLY!
 
-**DO NOT run `seed:dev` on production server!**
-
-For production:
-- Create admin user manually through API
-- Or use a dedicated production seed with secure passwords
-- Never commit passwords to git
+- Never run development seeds against a live or production environment.
+- Never commit real passwords or secrets to git.
 
 ---
 

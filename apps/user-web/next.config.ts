@@ -21,12 +21,6 @@ const nextConfig: NextConfig = {
         pathname: '/uploads/**',
       },
       {
-        protocol: 'http',
-        hostname: 'localhost',
-        port: '8090',
-        pathname: '/uploads/**',
-      },
-      {
         protocol: 'https',
         hostname: '**',
       },

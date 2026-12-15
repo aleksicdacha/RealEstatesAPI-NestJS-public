@@ -17,8 +17,6 @@
 | **Type** | Turborepo monorepo (TypeScript strict) |
 | **Owner** | Dalibor Aleksić (`aleksic.dacha@gmail.com`) |
 | **Domain** | Real estate agency management — Nis, Serbia |
-| **Production** | https://www.example.com |
-| **Server** | REMOVED VPS `localhost` (Ubuntu 24.04) |
 
 ---
 
@@ -35,7 +33,7 @@ RealEstatesAPI-NestJS/
 │   ├── api-client/     → Centralized API methods (partial)
 │   └── utils/          → Shared utility functions
 ├── seeds/              → TypeScript & SQL seed scripts
-├── scripts/            → Setup, deploy, verify shell scripts
+├── scripts/            → Local setup and verification scripts
 ├── documentation/      → Essential guides only (cleaned Apr 2026)
 └── .github/
     ├── AGENTS.md       → THIS FILE — living project context
@@ -52,7 +50,7 @@ RealEstatesAPI-NestJS/
 | Frontend (public) | Next.js 15, React 18, Tailwind CSS, next-intl (SR/EN) |
 | Build | Turborepo, npm workspaces |
 | AI | Google Gemini Pro (chatbot with fallback mode) |
-| Deployment | Docker Compose, PM2, Nginx, GitHub Actions |
+| Deployment | Local development only — live deployment is prohibited |
 
 ---
 
@@ -243,45 +241,12 @@ entities/{feature}/
 
 ---
 
-## 7. Infrastructure & Deployment
+## 7. Infrastructure & Deployment Policy
 
-### Server Setup
-| Component | Detail |
-|-----------|--------|
-| Server | REMOVED VPS `localhost` (Ubuntu 24.04) |
-| Process Manager | PM2 |
-| Reverse Proxy | Nginx |
-| SSL | Let's Encrypt (managed by nginx) |
-| Security | fail2ban, UFW firewall, SSH key-only, ClamAV, rkhunter |
-| Daily scans | `portfolio/deploy/server-hardening/daily-security-scan.sh` |
-
-### CI/CD (GitHub Actions)
-- **Trigger**: Push to `develop` branch OR manual dispatch
-- **Process**: SSH into server → git pull → docker up → npm ci → build packages → build apps → migrations → PM2 restart → health check
-- **Required Secrets**: `LIVE_HOST`, `LIVE_USER`, `LIVE_SSH_KEY`
-- **Required server files**: `apps/api/.env`, `apps/admin-web/REMOVED_ENV`, `apps/user-web/REMOVED_ENV`
-
-### Deployment Orchestration
-All 3 projects (portfolio, realestate, paper-rock-scissors) are deployed from:
-```
-portfolio/deploy/REMOVED <phase>
-```
-Phases: `github-setup`, `server-bootstrap`, `deploy-portfolio`, `deploy-nginx`, `deploy-realestate`, `run-migrations`, `test`, `scan`, `status`, `logs`
-
-### Nginx Configs
-Located in `portfolio/deploy/nginx/sites-available/`:
-- `portfolio.conf` — Angular SPA
-- `realestate.conf` — RealEstate platform (API + Admin + User)
-- `rps.conf` — Paper Rock Scissors game
-
-### Port Mapping
-| Service | Local Dev | Production (behind Nginx) |
-|---------|-----------|--------------------------|
-| API | :3000 | :8090 |
-| Admin | :3001 | :8081 |
-| User Web | :3002 | :8082 |
-| PostgreSQL | :5432 | :5432 (internal) |
-| Redis | :6379 | :6379 (internal) |
+- **Local development only**: this repository must never be deployed to live servers.
+- Docker is used only for local PostgreSQL + Redis (`docker-compose.yml`).
+- **Prohibited**: deployment workflows, SSH/rsync uploads, production Docker Compose, PM2/Nginx setup, production host configuration, or server credentials in this repository.
+- GitHub Actions are limited to unit tests, E2E tests, and security scans.
 
 ---
 
@@ -293,7 +258,7 @@ DB_HOST=localhost          # 'postgres' inside Docker network
 DB_PORT=5432
 DB_USERNAME=postgres
 DB_PASSWORD=<secret>
-DB_NAME=estates            # estates_prod in production
+DB_NAME=estates
 JWT_SECRET=<min 32 chars, 64+ recommended>
 JWT_EXPIRES_IN=30m
 JWT_REFRESH_SECRET=<secret>
@@ -361,44 +326,34 @@ Root:
   LOCAL_DEVELOPMENT_GUIDE.md → Complete dev setup guide
   QUICK_REFERENCE.md         → Daily commands cheat sheet
   fresh-start.sh             → One-command setup script
-  REMOVED        → PM2 configuration
   docker-compose.yml         → Local Docker services
-  REMOVED    → Production Docker services
   turbo.json                 → Turborepo task config
 
 .github/:
   AGENTS.md                  → THIS FILE (living context)
   copilot-instructions.md    → AI coding instructions
   BEST_PRACTICES_IMPROVEMENTS.md → Code quality standards
-  workflows/                 → GitHub Actions CI/CD
+  workflows/                 → GitHub Actions tests & security scans
 
 documentation/:
   SECURITY-PUBLIC-API.md     → Public/Admin API separation (CRITICAL)
   MONOREPO_README.md         → Turborepo structure details
   CHATBOT_GUIDE.md           → Gemini AI chatbot setup & testing
   NEWSLETTER_HTML_GUIDE.md   → Newsletter HTML sanitization
-  REMOVED.md → Production deployment procedure
-  REMOVED.md → Server-specific deployment
-  REMOVED.md    → CI/CD secrets & workflow config
   SEEDING_GUIDE.md           → Database seeding procedures
   PROJECT_SETUP.md           → Initial project setup notes
 
 scripts/:
   setup-local-dev.sh         → Automated local dev setup
-  setup-production.sh        → Production environment setup
   setup-database.sh          → Database initialization
-  deploy-production.sh       → Production deployment
-  create-env-files.sh        → Generate .env files
   reset-and-seed-db.sh       → Database reset + seed
-  validate-deployment.sh     → Post-deployment validation
   verify-system.sh           → System health checks
   verify-enum-casing.sh      → Enum value verification
   create-schema.sql          → Complete DB schema (backup)
 
 seeds/:
   seed.ts                    → Canonical comprehensive seed (ALL entities, ALL enum values)
-  create-admin.ts            → Production admin user creation (used by seed:users)
-  production-seed.sql        → Production SQL seed
+  create-admin.ts            → Admin user creation (used by seed:users)
 ```
 
 ---
@@ -440,8 +395,8 @@ seeds/:
 - **Rewrote `fresh-start.sh`**: Interactive Docker/manual mode selection, prerequisite checks (Node 20+, Docker/psql), auto-creates `.env` if missing, `--skip-install` flag. Replaces hardcoded `CHANGE_ME` password with `.env`-driven config.
 - **Created `init.sql`**: Minimal PostgreSQL init script (`CREATE EXTENSION uuid-ossp`) — was accidentally deleted in previous cleanup but still referenced by both docker-compose files.
 - **Updated `package.json`**: Single `seed` script pointing to canonical `seeds/seed.ts` (removed `seed:comprehensive`).
-- **Rewrote `LOCAL_DEVELOPMENT_GUIDE.md`**: Comprehensive start/develop/deploy guide with Docker + manual modes, deployment to REMOVED section, PM2 + CI/CD docs, no exposed credentials.
-- **Rewrote `QUICK_REFERENCE.md`**: Concise daily cheat sheet — setup, commands, enums, seed data summary, deploy shortcuts.
+- **Rewrote `LOCAL_DEVELOPMENT_GUIDE.md`**: Comprehensive local start/develop guide with Docker + manual modes.
+- **Rewrote `QUICK_REFERENCE.md`**: Concise daily cheat sheet — setup, commands, enums, and seed data summary.
 
 ### 2026-04-21 — Playwright E2E Test Suite (69 tests) + CI/CD Pipeline
 
@@ -470,12 +425,16 @@ seeds/:
 
 #### GitHub Actions CI/CD — E2E Gate Pipeline
 - **`.github/workflows/e2e.yml`** (new): standalone e2e workflow, triggers on push to `master`/`develop` and PRs
-- **`.github/workflows/deploy.yml`** (updated): added inline `e2e` job; deploy now requires `needs: [test, e2e]`
-- **Pipeline order**: `test → e2e → deploy`
+- **CI workflows**: test and E2E workflows run independently; deployment workflows are prohibited
 
 #### CI Debugging Notes (for future reference)
 - `@nestjs/cli` must be in root `devDependencies` AND installed globally in CI (`npm install -g @nestjs/cli@10`) — workspace PATH scoping prevents `nest` binary from being found via `npm run`
 - **Do NOT run `npm ci` inside individual workspace folders** — it strips hoisted packages and breaks TypeScript module resolution. Only `npm ci` at workspace root.
 - `CORS_ORIGIN` must include both `http://localhost:*` AND `http://127.0.0.1:*` in CI — Playwright uses `127.0.0.1` as browser Origin
 - `data-source.ts` has `synchronize: true` — migrations are not needed in CI, schema is auto-created when API starts
-- **Files changed**: `package.json`, `docker-compose.yml`, `seeds/seed.ts`, `seeds/create-admin.ts`, `.env.test`, `playwright.config.ts`, `e2e/**`, `.github/workflows/e2e.yml`, `.github/workflows/deploy.yml`
+- **Files changed**: `package.json`, `docker-compose.yml`, `seeds/seed.ts`, `seeds/create-admin.ts`, `.env.test`, `playwright.config.ts`, `e2e/**`, `.github/workflows/e2e.yml`
+
+### 2026-12-15 — Deployment Capability Removed
+
+- **Removed all live-server deployment context** from the repository permanently (workflow, deployment docs, production compose/env/PM2 configs, deploy scripts, server addresses).
+- **Deployment policy**: this repository is local-development only. Deploying to live servers from this repository is prohibited.

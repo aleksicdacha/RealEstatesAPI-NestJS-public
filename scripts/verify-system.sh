@@ -279,7 +279,7 @@ echo "   4. View properties on http://localhost:3002"
 echo ""
 echo "📋 Logs:"
 echo "   API:           /tmp/api-automated.log"
-echo "   Deploy:        deployment-fresh.log"
+echo "   Result:        /tmp/verification-results.json"
 echo ""
 echo "═══════════════════════════════════════════════════════════════════════"
 

@@ -66,9 +66,7 @@ async function bootstrap() {
       .split(',')
       .map((o) => o.trim())
       .filter(Boolean),
-    // Fallback hardcoded list (edit if IP/domain changes)
-    'http://localhost:3001',
-    'http://localhost:3002',
+    // Local development fallback origins
     'http://localhost:3001',
     'http://localhost:3002',
     'http://localhost:3000',

@@ -90,8 +90,8 @@ curl "http://localhost:3000/v1/properties/public/:guid" | jq 'keys'
 - `apps/api/src/entities/property/property.controller.ts`
 - `apps/user-web/lib/api.ts`
 
-## Deployment Notes
+## Local Development Notes
 
-- **Backend**: Only the backend (API, Postgres, Redis) runs through Docker
-- **Frontends**: Admin-web and user-web run directly via npm (hot reload for development)
-- **Production**: Consider CORS and rate limiting for public endpoints
+- **Backend**: PostgreSQL and Redis run through local Docker Compose; the API runs via npm
+- **Frontends**: Admin-web and user-web run directly via npm with hot reload
+- **Note**: Live server deployments from this repository are prohibited

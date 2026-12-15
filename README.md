@@ -29,7 +29,6 @@ Visit:
 - [Getting Started](#getting-started)
 - [Development](#development)
 - [Documentation](#documentation)
-- [Deployment](#deployment)
 
 ---
 
@@ -94,7 +93,6 @@ RealEstatesAPI-NestJS/
 | **Build** | Turborepo, npm workspaces |
 | **Database** | PostgreSQL 16 |
 | **Cache** | Redis 7 |
-| **Deployment** | Docker, PM2 |
 | **AI** | Google Gemini (Chatbot) |
 
 ---
@@ -231,11 +229,6 @@ npm run build   # Build all apps
 - 📧 **[documentation/NEWSLETTER_HTML_GUIDE.md](./documentation/NEWSLETTER_HTML_GUIDE.md)** - Newsletter feature
 - 🌱 **[documentation/SEEDING_GUIDE.md](./documentation/SEEDING_GUIDE.md)** - Database seeding
 
-### Deployment
-- 🚀 **[REMOVED.md](./REMOVED.md)** - Production deployment
-- 🖥️ **[REMOVED.md](./REMOVED.md)** - REMOVED server setup
-- ⚙️ **[REMOVED.md](./REMOVED.md)** - CI/CD configuration
-
 ### AI Context
 - 🤖 **[.github/AGENTS.md](./.github/AGENTS.md)** - Living project context & change log
 - 📋 **[.github/copilot-instructions.md](./.github/copilot-instructions.md)** - AI coding instructions
@@ -302,29 +295,11 @@ See [documentation/SECURITY-PUBLIC-API.md](./documentation/SECURITY-PUBLIC-API.m
 
 ---
 
-## 🚀 Deployment
+## 🚫 Deployment Policy
 
-### Production Build
+This repository is for **local development and testing only**.
 
-```bash
-# Build all apps
-npm run build
-
-# Start production servers
-cd apps/api && npm run start:prod
-cd apps/admin-web && npm start
-cd apps/user-web && npm start
-```
-
-### Docker Production
-
-```bash
-docker-compose -f REMOVED up -d
-```
-
-### PM2 (Recommended)
-
-See [REMOVED.md](./REMOVED.md)
+Deploying from this repository to live servers is **strictly prohibited**. Do not add deployment workflows, deploy scripts, server credentials, or production host configuration to this repository.
 
 ---
 
@@ -469,4 +444,4 @@ npm run test             # Test all apps
 
 **Version**: 2.0.0  
 **Last Updated**: February 4, 2026  
-**Status**: ✅ Production Ready
+**Status**: ✅ Local Development

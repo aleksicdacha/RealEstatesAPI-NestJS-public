@@ -1,6 +1,6 @@
 # Local Development Guide
 
-Complete guide for setting up, developing, and deploying the Real Estate Platform.
+Complete guide for setting up and developing the Real Estate Platform locally.
 
 ## Architecture
 
@@ -229,91 +229,6 @@ All enums use lowercase/kebab-case values in the database.
 
 ---
 
-## Deployment to REMOVED
-
-### Prerequisites on Server
-
-- Ubuntu 24.04, Docker, Node.js 20+, PM2, Nginx
-- SSL certificates (Let's Encrypt)
-- Required env files on server (never committed to git):
-  - `apps/api/.env` (production DB credentials, JWT secrets)
-  - `apps/admin-web/REMOVED_ENV`
-  - `apps/user-web/REMOVED_ENV`
-
-### Production Docker
-
-```bash
-# Start full stack (API + DB + Redis + Frontends):
-docker compose -f REMOVED up -d
-
-# Check health:
-docker compose -f REMOVED ps
-```
-
-All production ports are bound to `127.0.0.1` — Nginx handles external access.
-
-### PM2 Deployment (Current Setup)
-
-The platform uses PM2 for process management on the server:
-
-```bash
-# Build everything
-npm run build
-
-# Start with PM2
-pm2 start REMOVED
-
-# Monitor
-pm2 status
-pm2 logs realestates-api
-```
-
-PM2 config (`REMOVED`): 3 processes — api, admin, user — with 450MB memory limit, crash recovery, auto-restart.
-
-### CI/CD (GitHub Actions)
-
-Push to `develop` branch triggers automatic deployment:
-1. SSH into server
-2. `git pull`
-3. `docker compose up -d` (postgres + redis)
-4. `npm ci` + build packages + build apps
-5. Run migrations
-6. PM2 restart all
-7. Health check
-
-Required GitHub Secrets: `LIVE_HOST`, `LIVE_USER`, `LIVE_SSH_KEY`
-
-### Deployment Orchestration
-
-All projects are deployed via the portfolio deploy playbook:
-
-```bash
-# From portfolio/deploy/
-./REMOVED deploy-realestate    # Deploy real estate platform
-./REMOVED run-migrations       # Run DB migrations
-./REMOVED test                 # Health check
-./REMOVED status               # PM2 + Docker status
-```
-
-### Production Port Mapping
-
-| Service | Internal | External (via Nginx) |
-|---------|----------|---------------------|
-| API | :3000 | :8090 |
-| Admin | :3001 | :8081 |
-| User Web | :3002 | :8082 |
-| PostgreSQL | :5432 | Internal only |
-| Redis | :6379 | Internal only |
-
-### Generate Production Secrets
-
-```bash
-openssl rand -base64 48    # JWT secrets
-openssl rand -base64 16    # Database password
-```
-
----
-
 ## Troubleshooting
 
 ### Port in use
@@ -363,8 +278,6 @@ RealEstatesAPI-NestJS/
 │   └── seed.ts              Canonical seed script
 ├── fresh-start.sh           One-command setup
 ├── docker-compose.yml       Dev Docker (postgres + redis)
-├── REMOVED  Production Docker (full stack)
-├── REMOVED      PM2 configuration
 ├── turbo.json               Turborepo config
 └── .github/
     ├── AGENTS.md            Living project context

@@ -115,18 +115,6 @@ docker compose down -v && npm run docker:up && npm run seed
 | `apps/api/src/migrations/` | Database migrations |
 | `seeds/seed.ts` | Canonical seed script |
 | `fresh-start.sh` | One-command setup |
-| `REMOVED` | PM2 production config |
 | `.github/AGENTS.md` | Living project context |
 
-## Deploy
-
-```bash
-# Production Docker
-docker compose -f REMOVED up -d
-
-# PM2
-npm run build && pm2 start REMOVED
-
-# Via deploy playbook (from portfolio/deploy/)
-./REMOVED deploy-realestate
-```
+> **Deployment policy:** This repository is for local development only. Live server deployments from this repository are prohibited.
